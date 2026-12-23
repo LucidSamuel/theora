@@ -46,6 +46,15 @@ Every demo is shareable (URL-encoded state), embeddable (`<iframe>`), and export
 - **Predict** — guess what happens next, then watch the math play out
 - **Attack** — forge proofs, exploit missing constraints, break transcripts
 
+## Scribe evidence viewer
+
+Open **Evidence** on the home page or visit `/evidence`. Explore the six saved
+Scribe cases, or open a local `scribe-evidence-report-v1` JSON file. Use
+**Sources** to attach its exact manifest and measurement files. For cases
+with a matching trace, **Execution** shows the history, epoch, steps and
+comparison words. See the [review guide](docs/scribe-evidence.md) for the
+trust boundary, file limits and expected results.
+
 ## Research Workspace
 
 Upload a cryptography paper (PDF or eprint URL) and get an interactive walkthrough with live demos mapped to each section. 5 curated walkthroughs included (Halo, Groth16, PLONK, Bulletproofs, Ragu). Requires an Anthropic API key for AI-generated walkthroughs.
