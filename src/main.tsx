@@ -6,6 +6,7 @@ import './index.css';
 import { Navigate } from 'react-router-dom';
 
 const Landing = lazy(() => import('./pages/Landing').then(m => ({ default: m.Landing })));
+const Evidence = lazy(() => import('./pages/Evidence'));
 const App = lazy(() => import('./App'));
 const Research = lazy(() => import('./pages/Research').then(m => ({ default: m.Research })));
 const Audit = lazy(() => import('./pages/Audit').then(m => ({ default: m.Audit })));
@@ -45,13 +46,14 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<App />} />
           <Route path="/research" element={<Research />} />
+          <Route path="/evidence" element={<Evidence />} />
           <Route path="/audit" element={<Audit />} />
           <Route path="/compose" element={<Compose />} />
           <Route path="/changelog" element={<Changelog />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-      <Analytics />
+      {!/^\/evidence\/?$/i.test(window.location.pathname) && <Analytics />}
     </BrowserRouter>
   </StrictMode>,
 );

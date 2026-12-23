@@ -284,6 +284,7 @@ export function Landing() {
                 ))}
               </div>
             </div>
+            <a href="/evidence" className="lp-nav-link lp-nav-link--desktop">Evidence</a>
             <a
               href="/research"
               className="lp-nav-link lp-nav-link--desktop"
@@ -776,6 +777,7 @@ export function Landing() {
             <a href={appHref} className="lp-nav-link">
               Launch App
             </a>
+            <a href="/evidence" className="lp-nav-link">Scribe evidence</a>
             <a href="/research" className="lp-nav-link">
               Research
             </a>
