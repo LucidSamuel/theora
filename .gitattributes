@@ -1,0 +1,2 @@
+# Scribe binds the original bytes, including line endings.
+public/evidence/**/*.json -text

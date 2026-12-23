@@ -1,0 +1,471 @@
+{
+  "actual_sha256": "8f8f5f130084a226f6cab0d2e7544192db6a85449a7e9751a6a6bac357b51f9e",
+  "artifact_integrity": {
+    "coverage": "checked",
+    "discrimination": {
+      "Unmeasured": {
+        "reason": "NoCorpusDefined"
+      }
+    },
+    "method": "sha256",
+    "outcome": "accept",
+    "reason": "input SHA-256 matched",
+    "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+  },
+  "assumptions": [
+    "The receiver serializes transitions for one durable resource in one epoch. A changed retry requires a stronger sender fault.",
+    "The seeded method shares the compact frame schedule. The TCP samples cover compact loopback only.",
+    "The projection assumes 50 ms fixed work, half of 1.8 ms RTT per frame, 100 Gbit/s duplex and no additional computation."
+  ],
+  "checker": {
+    "name": "scribe-cli",
+    "version": "0.1.0"
+  },
+  "checks": [
+    {
+      "actual": 0,
+      "check": {
+        "expected": 0,
+        "expected_samples": 128,
+        "id": "pre_floor_peak_mismatches",
+        "ledger_id": null,
+        "operation": "word_mismatches",
+        "unit": "words"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "finite_test",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 128,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 0
+    },
+    {
+      "actual": 128,
+      "check": {
+        "expected": 128,
+        "expected_samples": 128,
+        "id": "recorded_oracle_match_flags",
+        "ledger_id": null,
+        "operation": "all_reported_matches",
+        "unit": "epochs"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "trace_accounting",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 128,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 128
+    },
+    {
+      "actual": 39027189,
+      "check": {
+        "expected": 39027189,
+        "expected_samples": 128,
+        "id": "two_token_cpu_p50",
+        "ledger_id": null,
+        "operation": "host_p50",
+        "unit": "ns"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "measurement",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 128,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 39027189
+    },
+    {
+      "actual": 23108624,
+      "check": {
+        "expected": 23108624,
+        "expected_samples": 32,
+        "id": "compact_loopback_p50",
+        "ledger_id": null,
+        "operation": "loopback_p50",
+        "unit": "ns"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "measurement",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 32,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 23108624
+    },
+    {
+      "actual": 112,
+      "check": {
+        "expected": 112,
+        "expected_samples": 112,
+        "id": "scheduled_frames",
+        "ledger_id": null,
+        "operation": "frame_count",
+        "unit": "frames"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "trace_accounting",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 112,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 112
+    },
+    {
+      "actual": 34560512,
+      "check": {
+        "expected": 34560512,
+        "expected_samples": 112,
+        "id": "scheduled_bytes_per_direction",
+        "ledger_id": null,
+        "operation": "directional_bytes",
+        "unit": "bytes"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "trace_accounting",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 112,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 34560512
+    },
+    {
+      "actual": 153564841,
+      "check": {
+        "expected": 153564841,
+        "expected_samples": 112,
+        "id": "full_size_projection",
+        "ledger_id": null,
+        "operation": "projected_latency",
+        "unit": "ns"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "derivation",
+      "outcome": "accept",
+      "reason": "record satisfies the stated comparison",
+      "sample_count": 112,
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 153564841
+    },
+    {
+      "actual": 153564841,
+      "check": {
+        "expected": 100000000,
+        "expected_samples": 112,
+        "id": "projected_100ms_budget",
+        "ledger_id": null,
+        "operation": "projected_latency_at_most",
+        "unit": "ns"
+      },
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "derivation",
+      "outcome": "reject",
+      "reason": "record does not satisfy the stated comparison",
+      "sample_count": 112,
+      "summary": "REJECT (oracle unmeasured: no corpus defined for this claim kind)",
+      "target": 100000000
+    }
+  ],
+  "declared_source": "recorded_fixture",
+  "exit_code": 2,
+  "experiment": "E02-R4 seeded rounding, two-token CPU fixture and full-size schedule",
+  "formal": {
+    "artifact_integrity": {
+      "coverage": "checked",
+      "discrimination": {
+        "Unmeasured": {
+          "reason": "NoCorpusDefined"
+        }
+      },
+      "method": "sha256",
+      "outcome": "accept",
+      "reason": "All declared artifact digests matched.",
+      "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+    },
+    "assumptions": [
+      "The project sources, claim statements and local runner are trusted.",
+      "The Lean toolchain and compiled external dependencies are trusted.",
+      "The checkout stays immutable throughout verification.",
+      "Each theorem is conditional on the hypotheses in its exact statement and the listed axioms."
+    ],
+    "checker": {
+      "kind": "lean_statement_and_axiom_check_v1",
+      "name": "scribe-cli",
+      "version": "0.1.0"
+    },
+    "checks": [
+      {
+        "artifact_id": "proof",
+        "artifact_sha256": "390c3158d949959047bec7c0ef8d8e4a35bc9fc5c374f4f3b29f7ab4b72c1d4c",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "coverage": "checked",
+        "declaration": "Butterfly.Reservation.at_most_once",
+        "declared_trust": "kernel",
+        "discrimination": {
+          "Unmeasured": {
+            "reason": "NoCorpusDefined"
+          }
+        },
+        "evidence_pointer": "/sealed_package/package/propositions/0",
+        "method": "kernel_replay",
+        "outcome": "accept",
+        "reason": "The statement matches the replayed theorem and exact allowed axiom set.",
+        "scope": "declared Lean theorem",
+        "statement": "∀ (actions : List Butterfly.Reservation.Action), (Butterfly.Reservation.execute .baseline actions).accepted.length ≤ 1",
+        "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+      },
+      {
+        "artifact_id": "proof",
+        "artifact_sha256": "390c3158d949959047bec7c0ef8d8e4a35bc9fc5c374f4f3b29f7ab4b72c1d4c",
+        "axioms": [
+          "propext"
+        ],
+        "coverage": "checked",
+        "declaration": "Butterfly.Reservation.fresh_progress",
+        "declared_trust": "kernel",
+        "discrimination": {
+          "Unmeasured": {
+            "reason": "NoCorpusDefined"
+          }
+        },
+        "evidence_pointer": "/sealed_package/package/propositions/1",
+        "method": "kernel_replay",
+        "outcome": "accept",
+        "reason": "The statement matches the replayed theorem and exact allowed axiom set.",
+        "scope": "declared Lean theorem",
+        "statement": "∀ (owner payload : Nat), (Butterfly.Reservation.execute .baseline [.restart, .reserve owner, .deliver owner payload]).accepted = [payload]",
+        "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+      },
+      {
+        "artifact_id": "proof",
+        "artifact_sha256": "390c3158d949959047bec7c0ef8d8e4a35bc9fc5c374f4f3b29f7ab4b72c1d4c",
+        "axioms": [
+          "propext"
+        ],
+        "coverage": "checked",
+        "declaration": "Butterfly.Reservation.observed_retry",
+        "declared_trust": "kernel",
+        "discrimination": {
+          "Unmeasured": {
+            "reason": "NoCorpusDefined"
+          }
+        },
+        "evidence_pointer": "/sealed_package/package/propositions/2",
+        "method": "kernel_replay",
+        "outcome": "accept",
+        "reason": "The statement matches the replayed theorem and exact allowed axiom set.",
+        "scope": "declared Lean theorem",
+        "statement": "Butterfly.Reservation.execute .baseline [.reserve 7, .deliver 7 11, .restart, .deliver 7 12] = ⟨.spent, [12, 11], [11]⟩",
+        "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+      },
+      {
+        "artifact_id": "proof",
+        "artifact_sha256": "390c3158d949959047bec7c0ef8d8e4a35bc9fc5c374f4f3b29f7ab4b72c1d4c",
+        "axioms": [
+          "propext"
+        ],
+        "coverage": "checked",
+        "declaration": "Butterfly.Reservation.rollback_control",
+        "declared_trust": "kernel",
+        "discrimination": {
+          "Unmeasured": {
+            "reason": "NoCorpusDefined"
+          }
+        },
+        "evidence_pointer": "/sealed_package/package/propositions/3",
+        "method": "kernel_replay",
+        "outcome": "accept",
+        "reason": "The statement matches the replayed theorem and exact allowed axiom set.",
+        "scope": "declared Lean theorem",
+        "statement": "let actions := [Butterfly.Reservation.Action.reserve 7, .deliver 7 11, .restart, .reserve 8, .deliver 8 12]; (Butterfly.Reservation.execute .baseline actions).accepted = [11] ∧ (Butterfly.Reservation.execute .restoreFresh actions).accepted = [12, 11]",
+        "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+      },
+      {
+        "artifact_id": "proof",
+        "artifact_sha256": "390c3158d949959047bec7c0ef8d8e4a35bc9fc5c374f4f3b29f7ab4b72c1d4c",
+        "axioms": [
+          "propext"
+        ],
+        "coverage": "checked",
+        "declaration": "Butterfly.Reservation.restart_burns_reservation",
+        "declared_trust": "kernel",
+        "discrimination": {
+          "Unmeasured": {
+            "reason": "NoCorpusDefined"
+          }
+        },
+        "evidence_pointer": "/sealed_package/package/propositions/4",
+        "method": "kernel_replay",
+        "outcome": "accept",
+        "reason": "The statement matches the replayed theorem and exact allowed axiom set.",
+        "scope": "declared Lean theorem",
+        "statement": "∀ (s : Butterfly.Reservation.State) (owner : Nat), s.slot = .reserved owner → ∀ (tail : List Butterfly.Reservation.Action), let finalState := (Butterfly.Reservation.Action.restart :: tail).foldl (Butterfly.Reservation.step .baseline) s; finalState.slot = .retired ∧ finalState.accepted = s.accepted",
+        "summary": "ACCEPT (oracle unmeasured: no corpus defined for this claim kind)"
+      }
+    ],
+    "gaps": [
+      {
+        "coverage": "unverified",
+        "reason": "A reviewer must check that the formal statements express the intended property.",
+        "scope": "intended specification"
+      },
+      {
+        "coverage": "unverified",
+        "reason": "Replay alone establishes no link to the behavior of deployed source code.",
+        "scope": "implementation correspondence"
+      },
+      {
+        "coverage": "unverified",
+        "reason": "No correspondence to a deployed encoder or decoder was checked.",
+        "scope": "serialization"
+      },
+      {
+        "coverage": "unverified",
+        "reason": "No source-to-binary relationship was checked.",
+        "scope": "compiled executable"
+      },
+      {
+        "coverage": "unverified",
+        "reason": "No physical execution record was checked.",
+        "scope": "hardware execution"
+      },
+      {
+        "coverage": "unverified",
+        "reason": "The source revision is a package declaration. File hashes alone do not authenticate it.",
+        "scope": "revision provenance"
+      },
+      {
+        "coverage": "unverified",
+        "reason": "Package parameters are declared metadata. Review their relationship to the exact statements.",
+        "scope": "parameter interpretation"
+      }
+    ],
+    "run": {
+      "environment_sha256": "0b77ab0c0017c6ccbdff5a56f3d786a185cf583a5f3e484d1c7bc79d165e0d45",
+      "kernel_replay": {
+        "mechanism": "Lean.Environment.replay",
+        "probe_replayed": true,
+        "replayed_modules": [
+          "ZkGadgets.Audit",
+          "ZkGadgets.Butterfly.Reservation"
+        ],
+        "scope": "Replays all local Lake-project .olean modules (including local path dependencies under --lake-dir, excluding fetched .lake/packages) plus the compiled statement-binding probe through Lean's kernel without importing local modules."
+      },
+      "receipt_scope": "formal_claim_only",
+      "receipt_sha256": "a8d938fbf08bbf890feffb785419f069ffaae0d973727df8a5dc50d27ee4874f",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2"
+    },
+    "schema": "scribe-claim-coverage-v1",
+    "subject": {
+      "artifacts": {
+        "audit": {
+          "path": "lean/ZkGadgets/Audit.lean",
+          "sha256": "9a4e20f9f892909c2bac1a42cc23e71af0e54dc11ba777204c895087b649201e"
+        },
+        "manifest": {
+          "path": "lean/lake-manifest.json",
+          "sha256": "d216a7ebbbfeda85e885d3b74f02d3116f22680df29493e59187c8ce58322946"
+        },
+        "proof": {
+          "path": "lean/ZkGadgets/Butterfly/Reservation.lean",
+          "sha256": "390c3158d949959047bec7c0ef8d8e4a35bc9fc5c374f4f3b29f7ab4b72c1d4c"
+        },
+        "toolchain": {
+          "path": "lean/lean-toolchain",
+          "sha256": "ce4c4e3d87434b9663f46de25ce34b48a0cf0d392e0a320a0787b4674a2d7b61"
+        }
+      },
+      "claim_id": "reservation-at-most-once",
+      "cost_ledger": [],
+      "declared_revision": "829aa9e886b65cf5f148ccfe7147ae6426c5c587",
+      "heuristics": [],
+      "package_sha256": "b50d62a9c4f27343ddf5df13d0bf30a161db13168d3002661cd122efb8e76f26",
+      "parameters": {
+        "assumptions": "Atomic serialized transitions, stable identity, durable baseline storage. A changed retry requires a sender capable of producing different data.",
+        "limitations": "The rollback control checks a counterexample. Confidentiality, implementation correspondence and deployment remain open.",
+        "revision_scope": "The declared revision identifies the development base. The model is identified by its artifact digest.",
+        "scope": "A single receiver and resource in one epoch. Baseline restart preserves spent and retired slots and retires outstanding reservations."
+      },
+      "revision_provenance": "unverified"
+    }
+  },
+  "gaps": [
+    {
+      "coverage": "unverified",
+      "reason": "A matching digest identifies bytes. The recording process and source label remain unverified.",
+      "scope": "input provenance"
+    },
+    {
+      "coverage": "unverified",
+      "reason": "No hardware attestation, production performance or end-to-end privacy check.",
+      "scope": "execution"
+    }
+  ],
+  "input": {
+    "path": "measurements.json",
+    "sha256": "8f8f5f130084a226f6cab0d2e7544192db6a85449a7e9751a6a6bac357b51f9e"
+  },
+  "limitations": [
+    "The peak comparison covers 128 recorded maxima over 64 histories. Candidate final vectors are absent. Match flags are counted as reported.",
+    "The 32-bit range assumption for a full model is unverified. The projection is conditional.",
+    "The Lean model does not verify this implementation. A rejected retry may already be visible. Confidentiality, independent custody and deployment suitability remain unverified."
+  ],
+  "manifest_sha256": "e97e7524581e58e95a091cf3dba899e1ec8aec37fa752771630bb527f96e39d8",
+  "observation_count": 128,
+  "outcome": "reject",
+  "population": {
+    "encoding": "u128_hex_be",
+    "epochs_per_history": 2,
+    "first_epoch": 500000,
+    "first_history": 0,
+    "histories": 64,
+    "words_per_epoch": 1
+  },
+  "required_claim_id": "reservation-at-most-once",
+  "required_claim_sha256": "b50d62a9c4f27343ddf5df13d0bf30a161db13168d3002661cd122efb8e76f26",
+  "schema": "scribe-evidence-report-v1"
+}
